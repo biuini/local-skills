@@ -1,0 +1,86 @@
+{
+  "name": "local-skills",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "技能管理",
+      "en": "Skills manager"
+    },
+    "icon": "skill",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "open-skills",
+          "label": {
+            "zh": "技能管理",
+            "en": "Skills"
+          },
+          "icon": "skill",
+          "effect": {
+            "type": "open",
+            "page": "panel:skills"
+          }
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "count",
+          "icon": "skill",
+          "panel": "skills"
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "skills-tool",
+          "label": {
+            "zh": "技能",
+            "en": "Skills"
+          },
+          "icon": "skill",
+          "panel": "skills"
+        }
+      ],
+      "panels": [
+        {
+          "id": "skills",
+          "title": {
+            "zh": "技能管理",
+            "en": "Skills manager"
+          },
+          "icon": "skill",
+          "placement": [
+            "features",
+            "session.tab",
+            "chat.panel"
+          ],
+          "presentation": "page"
+        },
+        {
+          "id": "detail",
+          "title": {
+            "zh": "技能详情",
+            "en": "Skill detail"
+          },
+          "icon": "document",
+          "placement": [
+            "session.tab",
+            "chat.panel"
+          ],
+          "presentation": "page"
+        }
+      ]
+    }
+  }
+}
